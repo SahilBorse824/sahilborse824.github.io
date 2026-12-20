@@ -25,7 +25,7 @@ $('#projectGrid').innerHTML=projects.map(([f,img,t,s,,tags],i)=>`<article class=
 const modal=$('#modal');
 $('#projectGrid').onclick=e=>{const i=e.target.dataset.p;if(i===undefined)return;
   const [,img,t,s,f,,url]=projects[i];
-  modal.innerHTML=`<canvas data-art="${img}" width="640" height="380"></canvas><img src="assets/shots/${img}.png" alt="Screenshot of ${t}" onerror="this.remove()"><h3>${t}</h3><p>${s}</p><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn main" target="_blank" rel="noopener" href="${url||'https://github.com/sahilborse824'}">${url?'Open repository':'Visit my GitHub'}</a><button onclick="modal.close()">Close</button></div>`;
+  modal.innerHTML=`<canvas data-art="${img}" width="640" height="380"></canvas><img src="shots/${img}.png" alt="Screenshot of ${t}" onerror="this.remove()"><h3>${t}</h3><p>${s}</p><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn main" target="_blank" rel="noopener" href="${url||'https://github.com/sahilborse824'}">${url?'Open repository':'Visit my GitHub'}</a><button onclick="modal.close()">Close</button></div>`;
   modal.showModal();};
 $$('#projTabs button').forEach(b=>b.onclick=()=>{$$('#projTabs button').forEach(x=>x.classList.toggle('on',x===b));
   $$('#projectGrid article').forEach(c=>c.hidden=b.dataset.f!=='all'&&c.dataset.type!==b.dataset.f);});
@@ -54,7 +54,7 @@ function tiltAll(){[...$$('.tilt'),$('#stage')].forEach(c=>{c.onpointermove=e=>{
 
 function tabs(id,names,show){const el=$(id);el.innerHTML=names.map((n,i)=>`<button class="${i?'':'on'}">${n}</button>`).join('');
   el.onclick=e=>{if(e.target.tagName!=='BUTTON')return;[...el.children].forEach(x=>x.classList.toggle('on',x===e.target));show(e.target.textContent);};show(names[0]);}
-tabs('#skillTabs',Object.keys(skills),k=>{$('#skillGrid').innerHTML=skills[k].map(([n,f],i)=>`<article class="card skill tilt" style="--d:${i*80}ms"><div class="logo-tile"><img src="assets/icons/${f}.svg" alt="${n} logo"></div><h3>${n}</h3></article>`).join('');tiltAll();});
+tabs('#skillTabs',Object.keys(skills),k=>{$('#skillGrid').innerHTML=skills[k].map(([n,f],i)=>`<article class="card skill tilt" style="--d:${i*80}ms"><div class="logo-tile"><img src="${f}.svg" alt="${n} logo"></div><h3>${n}</h3></article>`).join('');tiltAll();});
 tabs('#certTabs',['All','Data','Development','Typing'],k=>{$('#certGrid').innerHTML=certs.filter(c=>k==='All'||c[2]===k).map(([t,i,cat,ic])=>`<article class="card cert tilt"><div class="medal">${ic}</div><h3>${t}</h3><p>${i}</p><small>${cat}</small></article>`).join('');tiltAll();});
 
 /* rotating 3D tag sphere */
