@@ -1,4 +1,4 @@
-# Sahil Borse | Developer Portfolio
+# Sahil Borse | 3D Developer Portfolio
 
 Personal portfolio of **Sahil Sachin Borse**, a Computer Engineering student (B.E., Savitribai Phule Pune University, 2023–2027) working in data analytics and full stack development.
 
@@ -21,18 +21,18 @@ HTML, CSS and vanilla JavaScript, plus [Three.js](https://threejs.org/) (r128) f
 
 ## Project structure
 
+All files sit at the top level of the repository:
+
 ```
-├── index.html          page content
-├── css/style.css       styles and themes
-├── js/
-│   ├── main.js         navigation, skills, certificates, themes, 3D background
-│   ├── projects.js     animated project scenes
-│   └── contact.js      contact form
-└── assets/
-    ├── photo.png       profile photo
-    ├── icons/          technology and social logos
-    ├── shots/          optional project screenshots
-    └── Sahil_Borse_Resume.pdf
+index.html        page content
+style.css         styles and themes
+main.js           navigation, skills, certificates, themes, 3D background
+projects.js       animated project scenes
+contact.js        contact form
+photo.png         profile photo
+profile.svg       placeholder photo
+*.svg             technology and social logos
+Sahil_Borse_Resume.pdf
 ```
 
 ## Run locally
@@ -48,15 +48,21 @@ An internet connection is needed for Three.js and the Google Fonts. The contact 
 | What | Where |
 | --- | --- |
 | Text, experience, contact links | `index.html` |
-| Skills, certificates, projects | top of `js/main.js` |
-| Colours and themes | top of `css/style.css` |
-| Project screenshots | save as `assets/shots/devflow.png`, `powerwise.png`, `cricket.png`, `defence.png`, `ev.png` to show them in "View details" |
-| Photo | replace `assets/photo.png` (a transparent-background cut-out looks best) |
+| Skills, certificates, projects | top of `main.js` |
+| Colours and themes | top of `style.css` |
+| Project screenshots | create a `shots` folder and add `shots/devflow.png`, `powerwise.png`, `cricket.png`, `defence.png`, `ev.png` to show them in "View details" |
+| Photo | replace `photo.png` (a transparent-background cut-out looks best) |
 
 ## Contact form
 
-The form posts to [FormSubmit](https://formsubmit.co), which emails the messages to the address set in `js/contact.js`. The first submission after publishing sends an activation email that must be confirmed once.
+The form posts to [FormSubmit](https://formsubmit.co), which emails the messages to the address set in `contact.js`. The first submission after publishing sends an activation email that must be confirmed once.
 
+## Deploy on GitHub Pages
+
+1. Create a public repository named `<username>.github.io`.
+2. Upload the contents of this folder so `index.html` is at the top level.
+3. Open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
+4. Visit `https://<username>.github.io` after a few minutes.
 
 ## Credits
 
